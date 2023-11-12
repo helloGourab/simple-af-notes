@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <h1>notes</h1>
+            <div class="nav_btn">
+                <button id="clear_all" class="all_clear_btn">clear all</button>
+                <button id="add_note">add note</button>
+            </div>
+        </nav>
+        
+        <ul id="all_notes">
+        </ul>
+        
+    </div>
+
+    <div class="small_width_add_note">
+        <button id="add_note_2">+</button>
+    </div>
+
+    <div class="pop_up" id="input_form_container">
+        <form id="my_form">
+            <h1 id="input_form_container_heading"></h1>
+            <input type="text" name="" placeholder="Enter The Title" id="note_title">
+            <textarea name="" cols="30" rows="13" placeholder="Type Note Here" id="note_content"></textarea>
+            <div class="pop_up_btn">
+                <input type="submit" value="cancel">
+                <input type="submit" value="done">
+            </div>
+        </form>
+    </div>
+
+    <div id="view_note">
+        <nav>
+            <h1>View Note</h1>
+            <i class="fa-solid fa-xmark" id ="close_view_note"></i>
+        </nav>
+        <div class="view_note_display">
+            <h2 id="view_note_title"></h2>
+            <p id="view_note_content"></p>
+        </div>
+    </div>
+
+    <div class="empty" id="empty">
+        <h1>no notes created</h1>
+    </div>
+
+</body>
+</html>

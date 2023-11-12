@@ -1,0 +1,406 @@
+*, *::after, ::before{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    font-size: 62.5%;
+    background: linear-gradient(to right top, #dd3e54, #6be585);
+}
+.container{
+    height: 90dvh;
+    width: 79.5dvw;
+    margin: 2.35rem auto;
+    border-radius: 10px;
+    overflow-y: auto;
+    background: linear-gradient(to left bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.2));
+    backdrop-filter: blur(0.15rem);
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.358);
+    position: relative;
+    z-index: 2;
+}
+.container::-webkit-scrollbar{
+    width: 0px;
+}
+.container nav{
+    display: flex;
+    justify-content: space-between;
+    height: 10%;
+    align-items: center;
+    padding: 0 2rem;
+}
+.container nav h1{
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    color: #333;
+    letter-spacing: 0.2em;
+}
+.container nav .nav_btn{
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+.all_clear_btn{
+    display: none;
+}
+.container nav .nav_btn button{
+    height: 70%;
+    padding: 0 1.3rem;
+    color: white;
+    background-color: #333;
+    border-radius: 1rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+.container nav button:hover{
+    text-shadow: 0 0 0.5rem white;
+}
+.small_width_add_note{
+    display: none;
+}
+.small_width_add_note button{
+    display: none;
+}
+ul{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-left: 0.95rem;
+    padding-bottom: 0.5rem;
+}
+li{
+    list-style: none;
+    height: 250px;
+    width: 290px;
+    border-radius: 20px;
+    padding: 1rem;
+    overflow: auto;
+    overflow-wrap: break-word;
+    box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.358) inset;
+    cursor: pointer;
+    color: #333;
+}
+li p{
+    font-size: 1rem;
+}
+li .heading{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    text-transform: capitalize;
+}
+li .heading h1 {
+    text-align: justify;
+    overflow-wrap: break-word;
+    overflow: auto;
+    text-transform: none;
+    width: 80%;
+    padding-right: 2rem;
+}  
+li .heading .btn{
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    width: 20%;
+}
+li i{
+    font-size: 1rem;
+    margin-top: 0.35em;
+}
+li button{
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+li::-webkit-scrollbar {
+    width: 0px;
+}
+li button .edit:hover{
+    color: #6be585 ;
+    transition: color 0.2s ease-in-out;
+}
+li button .remove:hover{
+    color: #dd3e54 ;
+    transition: color 0.2s ease-in-out;
+}
+.empty{
+    height: 10dvh;
+    width: 80dvw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.empty h1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: 3rem;
+    text-transform: capitalize;
+    font-weight: 700;
+    color: black;
+    z-index: 1;
+}
+#view_note{
+    display: none;
+    height: 90dvh;
+    width: 79.5dvw;
+    margin: 2.5rem auto;
+    padding: 0.5rem 0;
+    border-radius: 10px;
+    background: linear-gradient(to left bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.2));
+    backdrop-filter: blur(0.15rem);
+    box-shadow: 0 0 10px 3px rgba(0, 0, 0, 0.358);
+    z-index: 5;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    gap: 1rem;
+    position: fixed;
+    top: -0.4%;
+    left: 10.2%;
+}
+#view_note nav{
+    height: 15%;
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#view_note nav h1{
+    font-size: 2rem;
+    letter-spacing: 0.1rem;
+}
+#view_note nav i{
+    font-size: 2rem;
+    cursor: pointer;
+}
+#view_note nav i:hover{
+    color: #dd3e54;
+    transition: color 0.1s ease-in;
+}
+#view_note .view_note_display{
+    height: 75%;
+    width: 90%;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+}
+#view_note .view_note_display::-webkit-scrollbar {
+    width: 0px;
+}
+#view_note h2{
+    height: auto;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+#view_note p{
+    height: auto;
+    font-size: 1.2rem;
+    padding: 0.5rem 0;
+}
+.pop_up{
+    border-top: 2px solid #dd3e54;
+    border-bottom: 2px solid #6be585;
+    border-left: 2px solid #6be585;
+    border-right: 2px solid #dd3e54;
+    height: 65dvh;
+    width: 35dvw;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 1rem;
+    display: none;
+    z-index: 999;
+}
+.pop_up form{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    background: linear-gradient(to right top, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.2));
+    backdrop-filter: blur(0.2rem);
+    border-radius: 1rem;
+}
+::placeholder{
+    color: aliceblue;
+    opacity: 0.5;
+}
+.pop_up form h1{
+    color: aliceblue;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px white;
+}
+.pop_up input{
+    width: 85%;
+    height: 3rem;
+    border: none;
+    border-radius: 20px;
+    padding: 1em;
+    outline: none;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: aliceblue;
+    font-size: 1rem;
+    resize: vertical;
+}
+.pop_up textarea{
+    width: 85%;
+    border: none;
+    border-radius: 20px;
+    padding: 1em;
+    outline: none;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: aliceblue;
+    font-size: 1rem;
+    resize: vertical;
+}
+.pop_up_btn{
+    display: flex;
+    width: 85%;
+    justify-content: space-evenly;
+}
+.pop_up input[type='submit']{
+    font-size: 1rem;
+    text-transform: capitalize;
+    font-weight: 600;
+    width: 25%;
+    height: 2.5rem;
+    padding: 0;
+    cursor: pointer;
+}
+.pop_up input[type='submit']:hover{
+    text-shadow: 0 0 5px white;
+}
+
+/* MEDIA QUERIES */
+
+/* Extra small devices (phones) */
+@media only screen and (max-width: 600px) {
+    .container {
+        width: 90%;
+        padding: 1rem;
+        padding-top: 0;
+        margin: 3rem auto;
+    }
+    .container::-webkit-scrollbar {
+        width: 0px;
+    }
+    .container nav{
+        padding: 0 1rem;
+        flex-direction: column;
+        align-items: center;
+        height: 8%;
+    }
+    .container nav h1{
+        height: 100%;
+        font-size: 2.2rem;
+        padding: 0.5rem 0;
+        display: flex;
+        align-items: center;
+    }
+    .container nav .nav_btn{
+        display: none;
+    }
+    ul{
+        padding-left: 0;
+        padding-bottom: 0;
+    }
+    li{
+        width: 100%;
+        max-width: 100%;
+    }
+    li .heading h1 {
+        font-size: 1.4rem;
+    }
+    li p{
+        font-size: 1.2rem;
+    }
+    li i{
+        font-size: 1.2rem;
+    }
+    .small_width_add_note{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 83%;
+        left: 70%;
+        border-radius: 50%;
+        height: 3.5rem;
+        width: 3.5rem;
+        z-index: 90;
+    }
+    .small_width_add_note button{
+        display: block;
+        height: 100%;
+        width: 100%;
+        border-radius: 50%;
+        font-size: 3rem;
+        background-color: #343434;
+        color: white;
+        text-shadow: 0 0 0.2rem white;
+        border: none;
+        outline: none;
+        cursor: pointer;
+    }
+    .empty h1{
+        font-size: 2.5rem;
+        font-weight: 500;
+    }
+    .pop_up{
+        height: 70dvh;
+        width: 85dvw;
+    }
+    .pop_up form{
+        backdrop-filter: blur(0.4rem);
+    }
+    #view_note{
+        height: 90dvh;
+        width: 90dvw;
+        top: 1%;
+        left: 5%;
+    }
+}
+
+/* Small devices (tablets) */
+@media only screen and (min-width: 601px) and (max-width: 768px) {
+    .container nav{
+        position: sticky;
+        top: 0%;
+    }
+}
+
+/* Medium devices (laptops) */
+@media only screen and (min-width: 769px) and (max-width: 1024px) {
+    .small_width_add_note, .small_width_add_note button{
+        display: none;
+    }
+    .container nav{
+        position: sticky;
+        top: 0%;
+    }
+}
+
+/* Large devices (desktops) */
+@media only screen and (min-width: 1025px) {
+    /* Adjust styles for large screens here */
+    .container nav{
+        position: sticky;
+        top: 0%;
+    }
+}
