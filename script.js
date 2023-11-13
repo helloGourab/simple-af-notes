@@ -1,4 +1,5 @@
-//Selecting Elements
+//---------------------------------------------------------------Selecting Elements--------------------------------------------------------------
+
 const container = document.querySelector('.container');
 const inputFormContainer = document.querySelector('#input_form_container');
 const myForm = document.querySelector('#my_form');
@@ -11,11 +12,27 @@ const clearAll = document.querySelector('#clear_all');
 const viewNoteWindow = document.querySelector('#view_note');
 const closeViewNote = document.querySelector('#close_view_note');
 
-// Global Variable Initialization
+// -------------------------------------------------------Global Variable Initialization---------------------------------------------------------
+
 let isEditing = false;
 let noteToEdit = null;
 
-// Function Definitions
+// -----------------------------------------------------------------Function Definitions---------------------------------------------------------
+
+const saveNoteToLocalStorage = (noteTitle, noteContent) => {
+    const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
+    existingNotes.push({ title: noteTitle, content: noteContent });
+    localStorage.setItem('notes', JSON.stringify(existingNotes));
+}
+
+const deleteNoteFromLocalStorage = (noteTitle) => {
+    const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
+    const noteIndex = existingNotes.findIndex((note) => note.title === noteTitle);
+    if (noteIndex !== -1){
+      existingNotes.splice(noteIndex, 1);
+      localStorage.setItem('notes', JSON.stringify(existingNotes));
+    }
+}  
 
 const addNodeButton = () => { //displaying the input form when the "Add Note" button is clicked
     inputFormContainer.style.display = 'block';
@@ -63,6 +80,34 @@ const createNewNote = ([noteTitle, noteContent]) => { //creates a new note eleme
     document.querySelector('#note_content').value = '';
 
     inputFormContainer.style.display = 'none';
+
+    saveNoteToLocalStorage(noteTitle, noteContent);
+}
+
+const appendNoteToUI = (noteTitle, noteContent) => {
+    let newNote = document.createElement('li');
+    let newNoteContent = 
+    `<div class="viewable">
+
+        <div class="heading">
+
+            <h1>${noteTitle}</h1>
+
+            <div class="btn">
+                <button><i class="fa-solid fa-pen edit"></i></button>
+                <button><i class="fa-solid fa-trash remove"></i></button>
+            </div>
+
+        </div>
+        
+        <p>
+            ${noteContent}
+        </p>
+
+    </div>`
+
+    newNote.innerHTML = newNoteContent;
+    allNotes.append(newNote);
 }
 
 const deleteNote = (target) => { //deletes a note element
@@ -72,6 +117,9 @@ const deleteNote = (target) => { //deletes a note element
         emptyScreenText.style.display = 'block'
         clearAll.style.display = 'none';
     }
+
+    let headingElement = target.closest('.viewable').querySelector('.heading h1');
+    deleteNoteFromLocalStorage(headingElement.innerText);
 }
 
 const editNote = (target) => { //prepares the input form for editing an existing note
@@ -124,16 +172,41 @@ const viewNote = (target) =>{ //allows to view specified node
     document.querySelector('#view_note_content').innerText = paragraphElement;
 }
 
-// adding event listeners
+const loadNotesFromLocalStorage = () => {
+    const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
+  
+    existingNotes.forEach(({ title, content }) => {
+        appendNoteToUI(title, content);
+    });
+} 
+
+const clearAllNotes = () => {
+    allNotes.innerHTML = '';
+    inputFormContainer.style.display = 'none';
+    addNote.style.display = 'block';
+
+    localStorage.removeItem('notes');
+  
+    if(allNotes.innerText === ''){
+      emptyScreenText.style.display = 'block';
+      clearAll.style.display = 'none';
+    }
+
+    document.querySelector('#note_title').value = '';
+    document.querySelector('#note_content').value = '';
+}
+
+// --------------------------------------------------adding event listeners---------------------------------------------------------------------
 
 addNote.addEventListener('click', () => { //Add-Note Button Use Case
     addNodeButton();
 });
+
 addNote2.addEventListener('click', () => { //Add-Note Button Use Case for small screens
     addNodeButton();
 });
 
-myForm.addEventListener('submit', (e) =>{ //Fetching Inputs & Creating New Notes
+myForm.addEventListener('submit', (e) =>{ //Fetching Inputs & Creating New Notes using done and cancel buttons
     const clickedButtonValue = e.submitter.value;
     const userInputsReturnVal = userInputs(e);
 
@@ -189,13 +262,7 @@ allNotes.addEventListener('click', (e) =>{ //Use Case Of Edit & Delete Button
 })
 
 clearAll.addEventListener('click', () => { //Use Case Of Clear_All Button
-    allNotes.innerHTML = '';
-    inputFormContainer.style.display = 'none';
-    clearAll.style.display = 'none';
-    emptyScreenText.style.display = 'block';
-    addNote.style.display = 'block';
-    document.querySelector('#note_title').value = '';
-    document.querySelector('#note_content').value = '';
+    clearAllNotes();
 });
 
 closeViewNote.addEventListener('click', () => { //Use Case Of close_view_note_btn
@@ -204,5 +271,11 @@ closeViewNote.addEventListener('click', () => { //Use Case Of close_view_note_bt
     viewNoteWindow.style.display = 'none';
 });
 
+// ------------------------------------------------------------on page refresh-----------------------------------------------------------
 
+loadNotesFromLocalStorage();
 
+if(allNotes.innerText != ''){
+    emptyScreenText.style.display = 'none';
+    clearAll.style.display = 'block';
+}
