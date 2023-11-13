@@ -75,11 +75,11 @@ ul{
 }
 li{
     list-style: none;
-    height: 250px;
-    width: 290px;
-    border-radius: 20px;
+    height: 15rem;
+    width: 18.15rem;
+    border-radius: 2rem;
     padding: 1rem;
-    overflow: auto;
+    overflow-y: auto;
     overflow-wrap: break-word;
     box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.358) inset;
     cursor: pointer;
@@ -290,7 +290,7 @@ li button .remove:hover{
 /* MEDIA QUERIES */
 
 /* Extra small devices (phones) */
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 767px) {
     .container {
         width: 90%;
         padding: 1rem;
@@ -377,28 +377,59 @@ li button .remove:hover{
     }
 }
 
-/* Small devices (tablets) */
-@media only screen and (min-width: 601px) and (max-width: 768px) {
-    .container nav{
-        position: sticky;
-        top: 0%;
-    }
-}
-
-/* Medium devices (laptops) */
-@media only screen and (min-width: 769px) and (max-width: 1024px) {
+/* Medium devices (tablets) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
     .small_width_add_note, .small_width_add_note button{
         display: none;
     }
+    .container{
+        height: 95dvh;
+    }
     .container nav{
         position: sticky;
         top: 0%;
     }
+    .container nav h1{
+        font-size: 2.5rem;
+    }
+    .container nav .nav_btn button{
+        height: 50%;
+        padding: 0 1.5rem;
+        font-size: 1.1rem;
+    }
+    li{
+        width: 48%;
+        height: 16rem;
+    }
+    li .heading h1 {
+        font-size: 1.8rem;
+    }
+    li p{
+        font-size: 1.5rem;
+    }
+    li i{
+        font-size: 1.3rem;
+    }
+    .pop_up{
+        height: 65dvh;
+        width: 75dvw;
+        font-size: 1rem;
+    }
+    .pop_up input, .pop_up textarea{
+        font-size: 1.2rem;
+    }
+    .pop_up input[type='submit']{
+        font-size: 1.2rem;
+        width: 20%;
+        height: 3rem;
+    }
+    #view_note{
+        height: 95dvh;
+    }
 }
 
-/* Large devices (desktops) */
+/* Large devices (desktops / laptops) */
 @media only screen and (min-width: 1025px) {
-    /* Adjust styles for large screens here */
     .container nav{
         position: sticky;
         top: 0%;

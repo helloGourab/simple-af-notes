@@ -186,8 +186,12 @@ allNotes.addEventListener('click', (e) =>{ //Use Case Of Edit & Delete Button
 
 clearAll.addEventListener('click', () => { //Use Case Of Clear_All Button
     allNotes.innerHTML = '';
+    inputFormContainer.style.display = 'none';
     clearAll.style.display = 'none';
     emptyScreenText.style.display = 'block';
+    addNote.style.display = 'block';
+    document.querySelector('#note_title').value = '';
+    document.querySelector('#note_content').value = '';
 });
 
 closeViewNote.addEventListener('click', () => { //Use Case Of close_view_note_btn
