@@ -77,6 +77,7 @@ const deleteNote = (target) => { //deletes a note element
 const editNote = (target) => { //prepares the input form for editing an existing note
     addNote.style.display = 'none';
     addNote2.style.display = 'none';
+    clearAll.style.display = 'none';
 
     let note = target.parentNode.parentNode.parentNode.parentNode.parentNode
     let headingElement = target.parentNode.parentNode.previousElementSibling;
@@ -157,6 +158,9 @@ myForm.addEventListener('submit', (e) =>{ //Fetching Inputs & Creating New Notes
         if(allNotes.innerText === ''){
             emptyScreenText.style.display = 'block'
             clearAll.style.display = 'none';
+        }
+        if(isEditing){
+            clearAll.style.display = 'block';
         }
         isEditing = false;
     }

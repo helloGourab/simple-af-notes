@@ -10,6 +10,7 @@ body{
 .container{
     height: 90dvh;
     width: 79.5dvw;
+    max-width: 1500px;
     margin: 2.35rem auto;
     border-radius: 10px;
     overflow-y: auto;
@@ -122,11 +123,11 @@ li::-webkit-scrollbar {
 }
 li button .edit:hover{
     color: #6be585 ;
-    transition: color 0.2s ease-in-out;
+    transition: color 0.1s ease-in-out;
 }
 li button .remove:hover{
     color: #dd3e54 ;
-    transition: color 0.2s ease-in-out;
+    transition: color 0.1s ease-in-out;
 }
 .empty{
     height: 10dvh;
@@ -193,7 +194,8 @@ li button .remove:hover{
     height: 75%;
     width: 90%;
     overflow-y: auto;
-    overflow-wrap: break-word;
+    overflow-x: none;
+    text-align: justify;
 }
 #view_note .view_note_display::-webkit-scrollbar {
     width: 0px;
@@ -268,6 +270,9 @@ li button .remove:hover{
     color: aliceblue;
     font-size: 1rem;
     resize: vertical;
+}
+.pop_up textarea::-webkit-scrollbar{
+    width: 0px;
 }
 .pop_up_btn{
     display: flex;
@@ -429,7 +434,7 @@ li button .remove:hover{
 }
 
 /* Large devices (desktops / laptops) */
-@media only screen and (min-width: 1025px) {
+@media only screen and (min-width: 1024px) {
     .container nav{
         position: sticky;
         top: 0%;
