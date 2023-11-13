@@ -19,22 +19,23 @@ let noteToEdit = null;
 
 // -----------------------------------------------------------------Function Definitions---------------------------------------------------------
 
-const saveNoteToLocalStorage = (noteTitle, noteContent) => {
+const saveNoteToLocalStorage = (noteTitle, noteContent) => { //saves the data of new note to local storage while creating one
     const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
     existingNotes.push({ title: noteTitle, content: noteContent });
     localStorage.setItem('notes', JSON.stringify(existingNotes));
 }
 
-const deleteNoteFromLocalStorage = (noteTitle) => {
+const deleteNoteFromLocalStorage = (noteTitle) => { //removes the data of deleted note from local storage when deleted from UI
     const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
     const noteIndex = existingNotes.findIndex((note) => note.title === noteTitle);
+
     if (noteIndex !== -1){
       existingNotes.splice(noteIndex, 1);
       localStorage.setItem('notes', JSON.stringify(existingNotes));
     }
 }  
 
-const addNodeButton = () => { //displaying the input form when the "Add Note" button is clicked
+const addNodeButton = () => { //displaying the input form when the add Note button is clicked
     inputFormContainer.style.display = 'block';
     emptyScreenText.style.display = 'none'
     inputFormContainerHeading.innerText = `New Note`;
@@ -84,7 +85,7 @@ const createNewNote = ([noteTitle, noteContent]) => { //creates a new note eleme
     saveNoteToLocalStorage(noteTitle, noteContent);
 }
 
-const appendNoteToUI = (noteTitle, noteContent) => {
+const appendNoteToUI = (noteTitle, noteContent) => { //updates the UI with pre-existing notes on refresh
     let newNote = document.createElement('li');
     let newNoteContent = 
     `<div class="viewable">
@@ -172,7 +173,7 @@ const viewNote = (target) =>{ //allows to view specified node
     document.querySelector('#view_note_content').innerText = paragraphElement;
 }
 
-const loadNotesFromLocalStorage = () => {
+const loadNotesFromLocalStorage = () => { //updates UI with the existing notes from previous session upon refresh
     const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
   
     existingNotes.forEach(({ title, content }) => {
@@ -180,7 +181,7 @@ const loadNotesFromLocalStorage = () => {
     });
 } 
 
-const clearAllNotes = () => {
+const clearAllNotes = () => { //handling case for clear all button
     allNotes.innerHTML = '';
     inputFormContainer.style.display = 'none';
     addNote.style.display = 'block';
@@ -273,9 +274,9 @@ closeViewNote.addEventListener('click', () => { //Use Case Of close_view_note_bt
 
 // ------------------------------------------------------------on page refresh-----------------------------------------------------------
 
-loadNotesFromLocalStorage();
+loadNotesFromLocalStorage(); //updates the UI on refresh
 
-if(allNotes.innerText != ''){
+if(allNotes.innerText != ''){ //sets up the UI for pre-existing nodes from previous sessions
     emptyScreenText.style.display = 'none';
     clearAll.style.display = 'block';
 }
