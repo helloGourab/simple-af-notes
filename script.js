@@ -179,7 +179,18 @@ const loadNotesFromLocalStorage = () => { //updates UI with the existing notes f
     existingNotes.forEach(({ title, content }) => {
         appendNoteToUI(title, content);
     });
-} 
+}
+
+const updateNoteInLocalStorage = (noteTitle, newTitle, newContent) => {
+    const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
+  
+    const noteIndex = existingNotes.findIndex((note) => note.title === noteTitle);
+  
+    if (noteIndex !== -1) {
+        existingNotes[noteIndex] = { title: newTitle, content: newContent };
+        localStorage.setItem('notes', JSON.stringify(existingNotes));
+    }
+}
 
 const clearAllNotes = () => { //handling case for clear all button
     allNotes.innerHTML = '';
@@ -217,6 +228,9 @@ myForm.addEventListener('submit', (e) =>{ //Fetching Inputs & Creating New Notes
         if(isEditing){
             let headingElement = noteToEdit.querySelector('h1');
             let paragraphElementElement = noteToEdit.querySelector('p');
+
+            updateNoteInLocalStorage(headingElement.innerText, userInputsReturnVal[0], userInputsReturnVal[1]);
+
             headingElement.innerText = userInputsReturnVal[0];
             paragraphElementElement.innerText = userInputsReturnVal[1];
 
