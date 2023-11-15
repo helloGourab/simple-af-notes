@@ -16,6 +16,7 @@ const closeViewNote = document.querySelector('#close_view_note');
 
 let isEditing = false;
 let noteToEdit = null;
+let untitledNoteNumber = 0;
 
 // -----------------------------------------------------------------Function Definitions---------------------------------------------------------
 
@@ -46,13 +47,22 @@ const userInputs = (event) => { //extracts user inputs from the input form, sett
     
     let noteTitle = document.querySelector('#note_title').value;
     if(document.querySelector('#note_title').value === ''){
-        noteTitle = 'Untitled';
+        untitledNoteNumber++;
+        noteTitle = `Untitled ${untitledNoteNumber}`;
     }
     const noteContent = document.querySelector('#note_content').value;
     return [noteTitle, noteContent];
 }
 
 const createNewNote = ([noteTitle, noteContent]) => { //creates a new note element and appends it to the list of all notes
+    const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
+    const isDuplicateTitle = existingNotes.some(note => note.title === noteTitle);
+
+    if(isDuplicateTitle){ //validating input to prevent duplicate note title
+        alert("Note with the same title already exists. Please choose a different title.");
+        return;
+    }
+
     let newNote = document.createElement('li');
     let newNoteContent = 
     `<div class="viewable">
@@ -206,6 +216,7 @@ const clearAllNotes = () => { //handling case for clear all button
 
     document.querySelector('#note_title').value = '';
     document.querySelector('#note_content').value = '';
+    untitledNoteNumber = 0;
 }
 
 // --------------------------------------------------adding event listeners---------------------------------------------------------------------
@@ -226,6 +237,13 @@ myForm.addEventListener('submit', (e) =>{ //Fetching Inputs & Creating New Notes
         clearAll.style.display = 'block';
 
         if(isEditing){
+            const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
+            const isDuplicateTitle = existingNotes.some(note => note.title === userInputsReturnVal[0]);
+
+            if(isDuplicateTitle){ //validating input to prevent duplicate note title
+                alert("Note with the same title already exists. Please choose a different title.");
+                return;
+            }
             let headingElement = noteToEdit.querySelector('h1');
             let paragraphElementElement = noteToEdit.querySelector('p');
 
