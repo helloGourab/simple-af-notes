@@ -47,8 +47,8 @@ const userInputs = (event) => { //extracts user inputs from the input form, sett
     
     let noteTitle = document.querySelector('#note_title').value;
     if(document.querySelector('#note_title').value === ''){
-        untitledNoteNumber++;
-        noteTitle = `Untitled ${untitledNoteNumber}`;
+        alert("You must enter a note title !")
+        return null
     }
     const noteContent = document.querySelector('#note_content').value;
     return [noteTitle, noteContent];
@@ -149,6 +149,7 @@ const editNote = (target) => { //prepares the input form for editing an existing
     document.querySelector('#note_content').value = paragraphElement.innerText;
 
     noteToEdit = note;
+    console.log(noteToEdit)
     isEditing = true;
 }
 
@@ -191,7 +192,7 @@ const loadNotesFromLocalStorage = () => { //updates UI with the existing notes f
     });
 }
 
-const updateNoteInLocalStorage = (noteTitle, newTitle, newContent) => {
+const updateNoteInLocalStorage = (noteTitle, newTitle, newContent) => { // editing the values of internal storage to sync with UI
     const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
   
     const noteIndex = existingNotes.findIndex((note) => note.title === noteTitle);
@@ -233,48 +234,54 @@ myForm.addEventListener('submit', (e) =>{ //Fetching Inputs & Creating New Notes
     const clickedButtonValue = e.submitter.value;
     const userInputsReturnVal = userInputs(e);
 
-    if (clickedButtonValue === 'done'){
-        clearAll.style.display = 'block';
-
-        if(isEditing){
-            const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
-            const isDuplicateTitle = existingNotes.some(note => note.title === userInputsReturnVal[0]);
-
-            if(isDuplicateTitle){ //validating input to prevent duplicate note title
-                alert("Note with the same title already exists. Please choose a different title.");
-                return;
-            }
-            let headingElement = noteToEdit.querySelector('h1');
-            let paragraphElementElement = noteToEdit.querySelector('p');
-
-            updateNoteInLocalStorage(headingElement.innerText, userInputsReturnVal[0], userInputsReturnVal[1]);
-
-            headingElement.innerText = userInputsReturnVal[0];
-            paragraphElementElement.innerText = userInputsReturnVal[1];
-
-            isEditing = false;
-            noteToEdit = null;
-        }
-        else{
-            createNewNote(userInputsReturnVal);
-        }
-    }
-    
-    else if (clickedButtonValue === 'cancel'){
-        if(allNotes.innerText === ''){
-            emptyScreenText.style.display = 'block'
-            clearAll.style.display = 'none';
-        }
-        if(isEditing){
+    if (userInputsReturnVal != null){
+        if (clickedButtonValue === 'done'){
             clearAll.style.display = 'block';
+
+            if(isEditing){
+                const existingNotes = JSON.parse(localStorage.getItem('notes')) || [];
+                const isDuplicateTitle = existingNotes.some(note => note.title === userInputsReturnVal[0]);
+                headingOfNoteToEdit = noteToEdit.querySelector('.viewable .heading h1').innerText;
+
+                if(isDuplicateTitle && userInputsReturnVal[0] != headingOfNoteToEdit){ //validating input to prevent duplicate note title
+                    alert("Note with the same title already exists. Please choose a different title.");
+                    return;
+                }
+                let headingElement = noteToEdit.querySelector('h1');
+                let paragraphElementElement = noteToEdit.querySelector('p');
+
+                updateNoteInLocalStorage(headingElement.innerText, userInputsReturnVal[0], userInputsReturnVal[1]);
+
+                headingElement.innerText = userInputsReturnVal[0];
+                paragraphElementElement.innerText = userInputsReturnVal[1];
+
+                isEditing = false;
+                noteToEdit = null;
+            }
+            else{
+                createNewNote(userInputsReturnVal);
+            }
         }
-        isEditing = false;
+        
+        else if (clickedButtonValue === 'cancel'){
+            if(allNotes.innerText === ''){
+                emptyScreenText.style.display = 'block'
+                clearAll.style.display = 'none';
+            }
+            if(isEditing){
+                clearAll.style.display = 'block';
+            }
+            isEditing = false;
+        }
     }
 
     inputFormContainer.style.display = 'none';
     addNote.style.display = 'block';
     if (window.innerWidth < 769) {
         addNote2.style.display = 'block';
+    }
+    if(allNotes.innerText == ''){
+        emptyScreenText.style.display = 'block';
     }
     document.querySelector('#note_title').value = '';
     document.querySelector('#note_content').value = '';
